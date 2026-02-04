@@ -1,0 +1,11 @@
+2026-02-04 03:28:58,516 - INFO - 🚀 启动MCP服务器: uvx --from iflow-mcp_s1lv3rj1nx_mcp-demo mcp-demo
+2026-02-04 03:29:00,524 - ERROR - ❌ 服务器启动失败:   × No solution found when resolving tool dependencies:
+  ╰─▶ Because iflow-mcp-s1lv3rj1nx-mcp-demo was not found in the package
+      registry and you require iflow-mcp-s1lv3rj1nx-mcp-demo, we can conclude
+      that your requirements are unsatisfiable.
+
+2026-02-04 03:29:00,524 - ERROR - ❌ 清理资源时发生错误: 
+
+🔄 开始测试...
+
+❌ 测试失败！请检查服务器配置和构建

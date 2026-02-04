@@ -1,0 +1,14 @@
+2026-02-04 03:29:37,197 - INFO - 🚀 启动MCP服务器: python3 run_stdio.py
+2026-02-04 03:29:39,200 - ERROR - ❌ 服务器启动失败: Traceback (most recent call last):
+  File "/app/auto-mcp-upload/data/2912/run_stdio.py", line 10, in <module>
+    run_streaming_server(args)
+  File "/app/auto-mcp-upload/data/2912/streaming_server/main.py", line 26, in run_streaming_server
+    mcp = FastMCP(
+          ^^^^^^^^
+TypeError: FastMCP.__init__() got an unexpected keyword argument 'version'
+
+2026-02-04 03:29:39,201 - ERROR - ❌ 清理资源时发生错误: 
+
+🔄 开始测试...
+
+❌ 测试失败！请检查服务器配置和构建

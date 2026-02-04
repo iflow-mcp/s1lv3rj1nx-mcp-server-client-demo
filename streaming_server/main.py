@@ -14,7 +14,7 @@ def run_streaming_server(args):
 
     Args:
         args (argparse.Namespace): Command line arguments containing:
-            - transport: Transport protocol to use (default: 'streamable-http')
+            - transport: Transport protocol to use (default: 'stdio')
             - host: Server host address (default: '0.0.0.0')
             - port: Server port number (default: 8001)
     """
@@ -25,12 +25,7 @@ def run_streaming_server(args):
     # Initialize FastMCP server with streaming configuration
     mcp = FastMCP(
         name="streaming-mcp-server",
-        version="1.0.0",
-        description="A stateless streaming MCP server for real-time data processing",
-        host=args.host,
-        port=args.port,
-        stateless_http=True,  # Enable stateless mode
-        # json_response=False   # Default: enables streaming
+        instructions="A stateless streaming MCP server for real-time data processing",
     )
 
     # Add server status resource
@@ -83,7 +78,8 @@ def run_streaming_server(args):
     logger.info(f"🚀 Starting streaming server with {len(discovered_tools)} tools")
     logger.info(f"📡 Transport: {args.transport}")
     logger.info(f"🔄 Mode: stateless streaming")
-    logger.info(f"🌐 URL: http://{args.host}:{args.port}/mcp")
+    if args.transport != "stdio":
+        logger.info(f"🌐 URL: http://{args.host}:{args.port}/mcp")
 
     mcp.run(transport=args.transport)
 
@@ -96,8 +92,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--transport",
         type=str,
-        default="streamable-http",
-        help="Transport protocol to use (default: streamable-http)",
+        default="stdio",
+        help="Transport protocol to use (default: stdio)",
     )
     parser.add_argument(
         "--host",

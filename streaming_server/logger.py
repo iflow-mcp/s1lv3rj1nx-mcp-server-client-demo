@@ -13,7 +13,7 @@ def get_logger(name):
         formatter = logging.Formatter(
             "STREAMING %(levelname)s: %(asctime)s - %(module)s:%(funcName)s:%(lineno)d - %(message)s"
         )
-        handler = logging.StreamHandler(stream=sys.stdout)
+        handler = logging.StreamHandler(stream=sys.stderr)  # 改为stderr
         handler.setFormatter(formatter)
         logger.addHandler(handler)
 
